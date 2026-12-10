@@ -6,8 +6,6 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/import-bitcoin-core.yml'
-  schedule:
-    - cron: "*/5 * * * *"
 
 permissions:
   contents: write
