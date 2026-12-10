@@ -66,6 +66,40 @@ BOOST_AUTO_TEST_CASE(subsidy_limit_test)
     BOOST_CHECK_EQUAL(nSum, CAmount{2099999997690000});
 }
 
+BOOST_AUTO_TEST_CASE(ghop_chain_parameters_test)
+{
+    const auto main_params = CreateChainParams(*m_node.args, ChainType::MAIN);
+    BOOST_CHECK_EQUAL(main_params->GenesisBlock().GetHash().ToString(), "0000c83644f951aa511c2d0c2545584d6a24e9c0b8db177b2166b7c9f1d0369d");
+    BOOST_CHECK_EQUAL(main_params->GenesisBlock().hashMerkleRoot.ToString(), "84700734933735b026ceb267278728794f654ae99e253d8ca142bd65ade11576");
+    BOOST_CHECK_EQUAL(main_params->GetDefaultPort(), 19444);
+    BOOST_CHECK_EQUAL(main_params->Bech32HRP(), "ghp");
+    BOOST_CHECK(main_params->DNSSeeds().empty());
+    BOOST_CHECK(main_params->FixedSeeds().empty());
+    BOOST_CHECK_EQUAL(main_params->GetConsensus().nSubsidyHalvingInterval, 210000);
+    BOOST_CHECK_EQUAL(main_params->GetConsensus().nPowTargetSpacing, 600);
+
+    const auto testnet_params = CreateChainParams(*m_node.args, ChainType::TESTNET4);
+    BOOST_CHECK_EQUAL(testnet_params->GenesisBlock().GetHash().ToString(), "53260130a69890f6f54d4eae4e72abc42746861b7dba3ef90a1c1d5eb26afa44");
+    BOOST_CHECK_EQUAL(testnet_params->GenesisBlock().hashMerkleRoot.ToString(), "d5a3367b02eb185cd9b55711b8ccd55bdbeda7c2ecc91b525a7d9562b8af3426");
+    BOOST_CHECK_EQUAL(testnet_params->GetDefaultPort(), 19445);
+    BOOST_CHECK_EQUAL(testnet_params->Bech32HRP(), "tghp");
+    BOOST_CHECK(testnet_params->DNSSeeds().empty());
+    BOOST_CHECK(testnet_params->FixedSeeds().empty());
+    BOOST_CHECK_EQUAL(testnet_params->GetConsensus().nSubsidyHalvingInterval, 210000);
+    BOOST_CHECK_EQUAL(testnet_params->GetConsensus().nPowTargetSpacing, 600);
+    BOOST_CHECK(testnet_params->GetConsensus().nMinimumChainWork.IsNull());
+    BOOST_CHECK(testnet_params->GetConsensus().defaultAssumeValid.IsNull());
+    BOOST_CHECK(testnet_params->AssumeutxoForHeight(2500000) == std::nullopt);
+}
+
+BOOST_AUTO_TEST_CASE(ghop_money_range_test)
+{
+    BOOST_CHECK(MoneyRange(0));
+    BOOST_CHECK(MoneyRange(MAX_MONEY));
+    BOOST_CHECK(!MoneyRange(MAX_MONEY + 1));
+    BOOST_CHECK(!MoneyRange(-1));
+}
+
 BOOST_AUTO_TEST_CASE(signet_parse_tests)
 {
     ArgsManager signet_argsman;
