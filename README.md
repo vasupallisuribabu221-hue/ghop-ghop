@@ -24,7 +24,7 @@ GHOP GHOP is an experimental independent proof-of-work blockchain derived from B
 | Development testnet RPC port | 19446 |
 | Development testnet Bech32 prefix | `tghp` |
 
-With a 50 GHP subsidy halving every 210,000 blocks and integer base-unit rounding, the scheduled subsidy issuance is **20,999,999.9769 GHP**, slightly below the 21 million ceiling. Transaction fees are transfers between users and are not new issuance.
+With a 50 GHP subsidy halving every 210,000 blocks and integer base-unit rounding, the scheduled subsidy issuance is **20,999,999.9979 GHP**, slightly below the 21 million ceiling. Transaction fees are transfers between users and are not new issuance.
 
 ## Current implementation status
 
