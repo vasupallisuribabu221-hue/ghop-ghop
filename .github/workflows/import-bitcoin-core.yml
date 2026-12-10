@@ -2,10 +2,8 @@ name: Import Bitcoin Core upstream source
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - .github/workflows/import-bitcoin-core.yml
+  schedule:
+    - cron: "*/5 * * * *"
 
 permissions:
   contents: write
@@ -20,17 +18,36 @@ jobs:
           ref: main
           fetch-depth: 1
 
-      - name: Fetch Bitcoin Core source
-        run: |
-          git init /tmp/bitcoin-upstream
-          git -C /tmp/bitcoin-upstream remote add upstream https://github.com/bitcoin/bitcoin.git
-          git -C /tmp/bitcoin-upstream fetch --depth=1 upstream master
-          UPSTREAM_SHA="$(git -C /tmp/bitcoin-upstream rev-parse FETCH_HEAD)"
-          echo "UPSTREAM_SHA=$UPSTREAM_SHA" >> "$GITHUB_ENV"
-
-      - name: Publish upstream source branch
+      - name: Skip if upstream branch already exists
+        id: branch-check
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git -C /tmp/bitcoin-upstream push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" FETCH_HEAD:refs/heads/bitcoin-upstream
-          echo "Imported Bitcoin Core commit: ${UPSTREAM_SHA}"
+          if git ls-remote --exit-code --heads origin bitcoin-upstream >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Download Bitcoin Core source snapshot
+        if: steps.branch-check.outputs.exists == 'false'
+        run: |
+          UPSTREAM_SHA="$(git ls-remote https://github.com/bitcoin/bitcoin.git refs/heads/master | cut -f1)"
+          test -n "$UPSTREAM_SHA"
+          echo "$UPSTREAM_SHA" > /tmp/bitcoin-upstream-commit.txt
+          mkdir -p /tmp/bitcoin-core
+          curl --fail --location --retry 3 "https://github.com/bitcoin/bitcoin/archive/$UPSTREAM_SHA.tar.gz" -o /tmp/bitcoin-core.tar.gz
+          tar -xzf /tmp/bitcoin-core.tar.gz --strip-components=1 -C /tmp/bitcoin-core
+          echo "UPSTREAM_SHA=$UPSTREAM_SHA" >> "$GITHUB_ENV"
+
+      - name: Create imported source branch
+        if: steps.branch-check.outputs.exists == 'false'
+        run: |
+          git checkout -b bitcoin-upstream
+          rsync -a --exclude='.git' /tmp/bitcoin-core/ ./
+          printf 'Bitcoin Core upstream commit: %s\nImported as a source snapshot; upstream Git history is not included.\n' "$UPSTREAM_SHA" > UPSTREAM-SOURCE.txt
+          git add -A
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Import Bitcoin Core source snapshot $UPSTREAM_SHA"
+          git push origin bitcoin-upstream
