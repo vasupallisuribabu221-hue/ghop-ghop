@@ -1,79 +1,74 @@
-Bitcoin Core integration/staging tree
-=====================================
+# GHOP GHOP (GHP)
 
-https://bitcoincore.org
+GHOP GHOP is an experimental independent proof-of-work blockchain derived from Bitcoin Core.
 
-For an immediately usable, binary version of the Bitcoin Core software, see
-https://bitcoincore.org/en/download/.
+> **Status: development / test only.** This repository is not a production-ready network. Do not use real funds or treat any coins as having value. The network has no independent DNS seed operators, no public mining infrastructure, and has not completed a security or consensus review.
 
-What is Bitcoin Core?
----------------------
+## Consensus profile
 
-Bitcoin Core connects to the Bitcoin peer-to-peer network to download and fully
-validate blocks and transactions. It also includes a wallet and graphical user
-interface, which can be optionally built.
+| Parameter | GHOP setting |
+|---|---:|
+| Name | GHOP GHOP |
+| Ticker | GHP (provisional; ticker uniqueness not guaranteed) |
+| Proof of work | SHA-256d |
+| Ledger model | UTXO |
+| Initial block subsidy | 50 GHP |
+| Halving interval | 210,000 blocks |
+| Target block spacing | 600 seconds |
+| Decimal precision | 8 |
+| Intended maximum supply | 21,000,000 GHP |
+| Mainnet P2P port | 19444 |
+| Mainnet RPC port | 19443 |
+| Bech32 address prefix | `ghp` |
 
-Further information about Bitcoin Core is available in the [doc folder](/doc).
+With a 50 GHP subsidy halving every 210,000 blocks and integer base-unit rounding, the scheduled subsidy issuance is **20,999,999.9769 GHP**, slightly below the 21 million ceiling. Transaction fees are transfers between users and are not new issuance.
 
-License
--------
+## Current implementation status
 
-Bitcoin Core is released under the terms of the MIT license. See [COPYING](COPYING) for more
-information or see https://opensource.org/license/MIT.
+- Bitcoin Core source snapshot imported from upstream commit `75d50cb2ccbd501881a88bf527fcb6dc0a050877`.
+- GHOP main-network message magic, ports, data directory, address prefixes, and genesis block configured in the source.
+- Main-network DNS seeds and fixed seeds are intentionally empty until GHOP-operated infrastructure exists.
+- Bitcoin-specific assume-valid, assume-UTXO, chain-work, and transaction-rate assumptions are cleared for GHOP.
+- A build workflow is being used to compile the node and verify main-network parameter initialization.
 
-Development Process
--------------------
+The import is a **source snapshot**, not a Git-history-preserving fork. Bitcoin Core's upstream history is not included in this branch.
 
-The `master` branch is regularly built (see `doc/build-*.md` for instructions) and tested, but it is not guaranteed to be
-completely stable. [Tags](https://github.com/bitcoin/bitcoin/tags) are created
-regularly from release branches to indicate new official, stable release versions of Bitcoin Core.
+## Build
 
-The https://github.com/bitcoin-core/gui repository is used exclusively for the
-development of the GUI. Its master branch is identical in all monotree
-repositories. Release branches and tags do not exist, so please do not fork
-that repository unless it is for development reasons.
+This source currently retains Bitcoin Core's build system and executable names.
 
-The contribution workflow is described in [CONTRIBUTING.md](CONTRIBUTING.md)
-and useful hints for developers can be found in [doc/developer-notes.md](doc/developer-notes.md).
+On Ubuntu, install the build dependencies:
 
-Testing
--------
+```sh
+sudo apt-get update
+sudo apt-get install -y build-essential cmake pkg-config python3 libevent-dev libboost-dev libsqlite3-dev
+```
 
-Testing and code review is the bottleneck for development; we get more pull
-requests than we can review and test on short notice. Please be patient and help out by testing
-other people's pull requests, and remember this is a security-critical project where any mistake might cost people
-lots of money.
+Configure and build the node and command-line client:
 
-### Automated Testing
+```sh
+cmake -S . -B build -DBUILD_GUI=OFF -DBUILD_TESTS=OFF -DBUILD_BENCH=OFF -DWITH_ZMQ=OFF
+cmake --build build --target bitcoind bitcoin-cli -j2
+```
 
-Developers are strongly encouraged to write [unit tests](src/test/README.md) for new code, and to
-submit new unit tests for old code. Unit tests can be compiled and run
-(assuming they weren't disabled during the generation of the build system) with: `ctest`. Further details on running
-and extending unit tests can be found in [/src/test/README.md](/src/test/README.md).
+The GHOP main network currently uses the `main` chain selector in this development build:
 
-There are also [regression and integration tests](/test), written
-in Python.
-These tests can be run (if the [test dependencies](/test) are installed) with: `build/test/functional/test_runner.py`
-(assuming `build` is your build directory).
+```sh
+./build/bin/bitcoind -chain=main
+```
 
-The CI (Continuous Integration) systems make sure that every pull request is tested on Windows, Linux, and macOS.
-The CI must pass on all commits before merge to avoid unrelated CI failures on new pull requests.
+Do not expose RPC to the public internet. Use a local development machine and test-only data.
 
-### Manual Quality Assurance (QA) Testing
+## Important remaining work
 
-Changes should be tested by somebody other than the developer who wrote the
-code. This is especially important for large or high-risk changes. It is useful
-to add a test plan to the pull request description if testing the changes is
-not straightforward.
+Before any public testnet or mainnet:
+1. Finish and independently verify all consensus parameters and genesis serialization.
+2. Add GHOP-specific unit and functional tests, including subsidy, halving boundaries, maximum issuance, reorgs, difficulty adjustment, and transaction validation.
+3. Rename binaries, config files, data paths, UI strings, and documentation consistently.
+4. Set up independent DNS/fixed seed infrastructure and peer discovery.
+5. Run reproducible builds, fuzzing, security review, and multi-node interoperability tests.
+6. Publish a testnet only after the above checks pass.
 
-Translations
-------------
+## License and attribution
 
-Changes to translations as well as new translations can be submitted to
-[Bitcoin Core's Transifex page](https://explore.transifex.com/bitcoin/bitcoin/).
-
-Translations are periodically pulled from Transifex and merged into the git repository. See the
-[translation process](doc/translation_process.md) for details on how this works.
-
-**Important**: We do not accept translation changes as GitHub pull requests because the next
-pull from Transifex would automatically overwrite them again.
+This project is derived from Bitcoin Core. Retain the upstream `COPYING` file and all applicable copyright and license notices. See `COPYING` for the MIT license.
