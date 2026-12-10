@@ -1,0 +1,14 @@
+{
+  "name": "GHOP GHOP",
+  "ticker": "GHP",
+  "network": "experimental",
+  "max_supply": "21000000.00000000",
+  "initial_block_subsidy": "50.00000000",
+  "halving_interval_blocks": 210000,
+  "target_block_time_seconds": 600,
+  "decimal_places": 8,
+  "base_units_per_coin": 100000000,
+  "proof_of_work": "SHA-256d",
+  "ledger_model": "UTXO",
+  "fee_model": "Bitcoin-style transaction fees; fees are transfers, not issuance"
+}
