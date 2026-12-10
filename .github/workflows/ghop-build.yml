@@ -16,6 +16,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    timeout-minutes: 45
     steps:
       - name: Check out source
         uses: actions/checkout@v7
@@ -25,27 +26,49 @@ jobs:
           sudo apt-get install -y build-essential cmake pkg-config python3 libevent-dev libboost-dev libsqlite3-dev libcapnp-dev capnproto
       - name: Configure
         run: cmake -S . -B build -DBUILD_GUI=OFF -DBUILD_TESTS=ON -DBUILD_BENCH=OFF -DWITH_ZMQ=OFF
-      - name: Build node and CLI
+      - name: Build node, CLI, and tests
         run: cmake --build build --target bitcoind bitcoin-cli test_bitcoin -j2
       - name: Run GHOP consensus and subsidy tests
         run: build/bin/test_bitcoin --run_test=validation_tests
-      - name: Verify GHOP mainnet parameters initialize
+      - name: Verify GHOP mainnet RPC startup
         shell: bash
         run: |
-          set +e
-          timeout 12s build/bin/bitcoind -chain=main -datadir="$RUNNER_TEMP/ghop-datadir" -daemon=0 -printtoconsole -listen=0 -dnsseed=0 -discover=0 -server=0
-          status=$?
-          if [ "$status" -ne 124 ] && [ "$status" -ne 0 ]; then
-            echo "GHOP node failed during startup (exit $status)"
-            exit "$status"
+          set -euo pipefail
+          datadir="$RUNNER_TEMP/ghop-mainnet"
+          mkdir -p "$datadir"
+          build/bin/bitcoind -chain=main -datadir="$datadir" -daemon=1 -listen=0 -dnsseed=0 -discover=0
+          ready=0
+          for attempt in $(seq 1 30); do
+            if build/bin/bitcoin-cli -chain=main -datadir="$datadir" getblockchaininfo > "$RUNNER_TEMP/ghop-mainnet-info.json" 2>/dev/null; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" -ne 1 ]; then
+            cat "$datadir/debug.log" || true
+            exit 1
           fi
-      - name: Verify GHOP testnet parameters initialize
+          grep -q '"chain": "main"' "$RUNNER_TEMP/ghop-mainnet-info.json"
+          build/bin/bitcoin-cli -chain=main -datadir="$datadir" stop
+      - name: Verify GHOP testnet RPC startup
         shell: bash
         run: |
-          set +e
-          timeout 12s build/bin/bitcoind -testnet4 -datadir="$RUNNER_TEMP/ghop-testnet-datadir" -daemon=0 -printtoconsole -listen=0 -dnsseed=0 -discover=0 -server=0
-          status=$?
-          if [ "$status" -ne 124 ] && [ "$status" -ne 0 ]; then
-            echo "GHOP testnet failed during startup (exit $status)"
-            exit "$status"
+          set -euo pipefail
+          datadir="$RUNNER_TEMP/ghop-testnet"
+          mkdir -p "$datadir"
+          build/bin/bitcoind -testnet4 -datadir="$datadir" -daemon=1 -listen=0 -dnsseed=0 -discover=0
+          ready=0
+          for attempt in $(seq 1 30); do
+            if build/bin/bitcoin-cli -testnet4 -datadir="$datadir" getblockchaininfo > "$RUNNER_TEMP/ghop-testnet-info.json" 2>/dev/null; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" -ne 1 ]; then
+            cat "$datadir/debug.log" || true
+            exit 1
           fi
+          grep -q '"chain": "testnet4"' "$RUNNER_TEMP/ghop-testnet-info.json"
+          build/bin/bitcoin-cli -testnet4 -datadir="$datadir" stop
