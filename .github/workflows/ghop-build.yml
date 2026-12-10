@@ -33,3 +33,13 @@ jobs:
             echo "GHOP node failed during startup (exit $status)"
             exit "$status"
           fi
+      - name: Verify GHOP testnet parameters initialize
+        shell: bash
+        run: |
+          set +e
+          timeout 12s build/bin/bitcoind -testnet4 -datadir="$RUNNER_TEMP/ghop-testnet-datadir" -daemon=0 -printtoconsole -listen=0 -dnsseed=0 -discover=0 -server=0
+          status=$?
+          if [ "$status" -ne 124 ] && [ "$status" -ne 0 ]; then
+            echo "GHOP testnet failed during startup (exit $status)"
+            exit "$status"
+          fi
