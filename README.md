@@ -43,9 +43,9 @@ The scheduled subsidy issuance under this integer-base-unit schedule is 20,999,9
 
 ## Status
 
-**Experimental development only — not safe for real funds or public mainnet use.** Mainnet and testnet chain parameters have been configured in source, and CI is being expanded to compile the node and check both networks initialize. A green build is not yet confirmed.
+**Experimental development only — not safe for real funds or public mainnet use.** Mainnet and testnet chain parameters are configured in source. CI is set up to compile the node/CLI/test binary, run GHOP consensus and subsidy tests, check both genesis identities, create and validate network-specific wallet addresses, and verify two-node testnet peer connectivity. The latest CI run is queued; a green build is not yet confirmed.
 
-Still required: full C++ test suite, consensus boundary and reorganization tests, wallet end-to-end tests, multi-node synchronization and transaction tests, independent seed-node infrastructure, mining integration, reproducible release builds, and an external security audit.
+Still required: broader consensus boundary and reorganization tests, multi-node transaction synchronization tests, independent seed-node infrastructure, mining integration, reproducible release builds, and an external security audit. Wallet/address and basic two-node peer checks are now included in CI but remain unverified until the latest run passes.
 
 No public network has been deployed and no spendable GHP has been mined. The genesis coinbase output is unspendable by design.
 
