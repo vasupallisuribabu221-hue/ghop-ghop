@@ -101,4 +101,29 @@ jobs:
           assert result["isvalid"], result
           assert sys.argv[2].startswith("tghp1"), sys.argv[2]
           PY
+          # Start a second isolated node and verify an actual P2P handshake.
+          node2="$RUNNER_TEMP/ghop-testnet-node2"
+          mkdir -p "$node2"
+          build/bin/bitcoind -testnet4 -datadir="$node2" -daemon=1 -listen=0 -connect=127.0.0.1:19445 -rpcport=19456 -dnsseed=0 -discover=0
+          connected=0
+          for attempt in $(seq 1 30); do
+            if build/bin/bitcoin-cli -testnet4 -datadir="$node2" -rpcport=19456 getpeerinfo > "$RUNNER_TEMP/ghop-testnet-peers.json" 2>/dev/null; then
+              if python3 - "$RUNNER_TEMP/ghop-testnet-peers.json" <<'PY'
+          import json, sys
+          peers = json.load(open(sys.argv[1]))
+          raise SystemExit(0 if peers else 1)
+          PY
+              then
+                connected=1
+                break
+              fi
+            fi
+            sleep 1
+          done
+          if [ "$connected" -ne 1 ]; then
+            cat "$node2/debug.log" || true
+            cat "$datadir/debug.log" || true
+            exit 1
+          fi
+          build/bin/bitcoin-cli -testnet4 -datadir="$node2" -rpcport=19456 stop
           build/bin/bitcoin-cli -testnet4 -datadir="$datadir" stop
