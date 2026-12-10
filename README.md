@@ -15,7 +15,7 @@ GHOP GHOP is an experimental Bitcoin-inspired blockchain project. This repositor
 
 ## Important issuance detail
 
-With a 50 GHP initial subsidy and a 210,000-block halving interval, integer base-unit rounding produces scheduled issuance of **20,999,999.9769 GHP**, below the 21 million cap. The implementation also enforces the cap defensively.
+With a 50 GHP initial subsidy and a 210,000-block halving interval, integer base-unit rounding produces scheduled issuance of **20,999,999.9769 GHP**, below the 21 million cap. This is a schedule calculation only; a production consensus implementation must also validate cumulative money creation across all blocks.
 
 ## Current status
 
