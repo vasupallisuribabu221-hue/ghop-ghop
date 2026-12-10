@@ -2,7 +2,7 @@ name: GHOP build
 
 on:
   push:
-    branches: [bitcoin-upstream]
+    branches: [bitcoin-upstream, android-wallet-mining-roadmap]
   pull_request:
     branches: [bitcoin-upstream]
 
