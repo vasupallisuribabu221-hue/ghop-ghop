@@ -72,7 +72,7 @@ jobs:
           set -euo pipefail
           datadir="$RUNNER_TEMP/ghop-testnet"
           mkdir -p "$datadir"
-          build/bin/bitcoind -testnet4 -datadir="$datadir" -daemon=1 -listen=0 -dnsseed=0 -discover=0
+          build/bin/bitcoind -testnet4 -datadir="$datadir" -daemon=1 -listen=1 -bind=127.0.0.1 -dnsseed=0 -discover=0
           ready=0
           for attempt in $(seq 1 30); do
             if build/bin/bitcoin-cli -testnet4 -datadir="$datadir" getblockchaininfo > "$RUNNER_TEMP/ghop-testnet-info.json" 2>/dev/null; then
