@@ -11,7 +11,6 @@ on:
 
 permissions:
   contents: write
-  workflows: write
 
 jobs:
   import-upstream:
@@ -51,6 +50,7 @@ jobs:
           git checkout -b bitcoin-upstream
           rsync -a --exclude='.git' --exclude='.github/workflows/**' /tmp/bitcoin-core/ ./
           printf 'Bitcoin Core upstream commit: %s\nImported as a source snapshot; upstream Git history is not included.\n' "$UPSTREAM_SHA" > UPSTREAM-SOURCE.txt
+          rm -rf .github/workflows
           git add -A
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
