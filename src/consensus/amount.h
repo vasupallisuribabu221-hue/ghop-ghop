@@ -8,21 +8,18 @@
 
 #include <cstdint>
 
-/** Amount in satoshis (Can be negative) */
+/** Amount in GHOP base units (Can be negative). */
 typedef int64_t CAmount;
 
 /** The amount of base units in one GHP. */
 inline constexpr CAmount COIN{100'000'000};
 
-/** No amount larger than this (in satoshi) is valid.
+/** No individual amount larger than this (in base units) is valid.
  *
- * Note that this constant is *not* the total money supply, which in Bitcoin
- * currently happens to be less than 21,000,000 BTC for various reasons, but
- * rather a sanity check. As this sanity check is used by consensus-critical
- * validation code, the exact value of the MAX_MONEY constant is consensus
- * critical; in unusual circumstances like a(nother) overflow bug that allowed
- * for the creation of coins out of thin air modification could lead to a fork.
- * */
+ * This is a per-value range check, not a cumulative supply counter. GHOP's
+ * scheduled issuance is controlled by the block subsidy rules. As this check
+ * is used by consensus-critical validation code, changing it can cause a fork.
+ */
 inline constexpr CAmount MAX_MONEY{21'000'000 * COIN};
 inline bool MoneyRange(const CAmount& nValue) { return (nValue >= 0 && nValue <= MAX_MONEY); }
 
