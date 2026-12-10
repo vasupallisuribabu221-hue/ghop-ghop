@@ -4,29 +4,51 @@ GHOP GHOP is an experimental independent SHA-256d proof-of-work blockchain proje
 
 ## Development branches
 
-- `main`: project setup, consensus policy calculator, and automation.
-- `bitcoin-upstream`: imported Bitcoin Core source snapshot with initial GHOP main-network parameters and a build workflow.
+- `main`: project overview, consensus policy calculator, and Python policy tests.
+- `bitcoin-upstream`: Bitcoin Core source snapshot with GHOP mainnet and development-testnet parameters plus CI startup checks.
 
 The upstream snapshot is based on Bitcoin Core commit `75d50cb2ccbd501881a88bf527fcb6dc0a050877`. Its Git history is not included; source and upstream license notices are retained.
 
-## Current design
+## Monetary policy
 
 - Maximum supply ceiling: 21,000,000 GHP
-- Initial subsidy: 50 GHP
+- Initial block subsidy: 50 GHP
 - Halving interval: 210,000 blocks
 - Target block spacing: 600 seconds
 - Decimal precision: 8
 - Proof of work: SHA-256d
 - Ledger: UTXO
-- Mainnet P2P/RPC ports: 19444 / 19443
-- Bech32 HRP: `ghp`
+- Fees: Bitcoin-style transaction fees; fees are transfers, not new issuance
 
-The scheduled subsidy issuance under these parameters is 20,999,999.9769 GHP, below the 21 million ceiling because rewards are rounded down to integer base units.
+The scheduled subsidy issuance under this integer-base-unit schedule is 20,999,999.9769 GHP. This is below the 21 million ceiling because each subsidy is rounded down to whole base units. The C++ `MAX_MONEY` constant is a per-value consensus range check; the issuance schedule and consensus validation still require comprehensive review.
+
+## Networks
+
+### Mainnet configuration (not launched)
+
+- P2P / RPC ports: 19444 / 19443
+- Bech32 HRP: `ghp`
+- P2PKH / P2SH / WIF prefixes: 38 / 50 / 166
+- Genesis hash: `0000c83644f951aa511c2d0c2545584d6a24e9c0b8db177b2166b7c9f1d0369d`
+
+### Development testnet configuration
+
+- Start with Bitcoin Core's `-testnet4` selector in the GHOP source build.
+- Data directory: `ghop-testnet`
+- P2P / RPC ports: 19445 / 19446
+- Bech32 HRP: `tghp`
+- P2PKH / P2SH / WIF prefixes: 39 / 51 / 167
+- Separate GHOP testnet genesis hash: `53260130a69890f6f54d4eae4e72abc42746861b7dba3ef90a1c1d5eb26afa44`
+- Low difficulty is intentional for development. No public seed nodes are configured.
 
 ## Status
 
-**Development only — not safe for real funds or public mainnet use.** The imported source branch is undergoing configuration and build validation. It does not yet constitute a finished, audited, production-ready blockchain. GHOP-operated seed nodes, multi-node tests, consensus review, wallet branding, and security review remain outstanding.
+**Experimental development only — not safe for real funds or public mainnet use.** Mainnet and testnet chain parameters have been configured in source, and CI is being expanded to compile the node and check both networks initialize. A green build is not yet confirmed.
 
-See the [development branch](https://github.com/vasupallisuribabu221-hue/ghop-ghop/tree/bitcoin-upstream) for the active source tree and [Actions](https://github.com/vasupallisuribabu221-hue/ghop-ghop/actions) for build results.
+Still required: full C++ test suite, consensus boundary and reorganization tests, wallet end-to-end tests, multi-node synchronization and transaction tests, independent seed-node infrastructure, mining integration, reproducible release builds, and an external security audit.
+
+No public network has been deployed and no spendable GHP has been mined. The genesis coinbase output is unspendable by design.
+
+See the [source branch](https://github.com/vasupallisuribabu221-hue/ghop-ghop/tree/bitcoin-upstream) and [Actions](https://github.com/vasupallisuribabu221-hue/ghop-ghop/actions) for implementation and CI status.
 
 Bitcoin Core is distributed under the MIT license. Preserve the `COPYING` file and all applicable notices.
