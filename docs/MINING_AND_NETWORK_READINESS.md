@@ -17,7 +17,7 @@ This is not evidence that a public mining pool, public seed nodes, or a producti
 
 ## Monetary policy consistency
 
-The consensus code currently uses a 50 GHP initial subsidy and 210,000-block halvings. The amount range is 21,000,000 GHP. The test suite records scheduled issuance of 20,999,999.9769 GHP under integer base-unit halving. Keep the whitepaper, JSON parameters, tests, and actual consensus implementation synchronized. Do not change monetary policy after launch without an explicit consensus migration plan.
+The consensus code currently uses a 50 GHP initial subsidy and 210,000-block halvings. The amount range is 21,000,000 GHP. The test suite records scheduled issuance of 20,999,999.9979 GHP under integer base-unit halving. Keep the whitepaper, JSON parameters, tests, and actual consensus implementation synchronized. Do not change monetary policy after launch without an explicit consensus migration plan.
 
 ## Not yet available
 
