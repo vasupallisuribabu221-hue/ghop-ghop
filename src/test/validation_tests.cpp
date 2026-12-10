@@ -73,6 +73,13 @@ BOOST_AUTO_TEST_CASE(ghop_chain_parameters_test)
     BOOST_CHECK_EQUAL(main_params->GenesisBlock().hashMerkleRoot.ToString(), "84700734933735b026ceb267278728794f654ae99e253d8ca142bd65ade11576");
     BOOST_CHECK_EQUAL(main_params->GetDefaultPort(), 19444);
     BOOST_CHECK_EQUAL(main_params->Bech32HRP(), "ghp");
+    BOOST_CHECK_EQUAL(main_params->Base58Prefix(CChainParams::PUBKEY_ADDRESS).at(0), 38);
+    BOOST_CHECK_EQUAL(main_params->Base58Prefix(CChainParams::SCRIPT_ADDRESS).at(0), 50);
+    BOOST_CHECK_EQUAL(main_params->MessageStart().at(0), 0x47);
+    BOOST_CHECK_EQUAL(main_params->MessageStart().at(1), 0x48);
+    BOOST_CHECK_EQUAL(main_params->MessageStart().at(2), 0x50);
+    BOOST_CHECK_EQUAL(main_params->MessageStart().at(3), 0x21);
+    BOOST_CHECK_EQUAL(main_params->GetConsensus().powLimit.ToString(), "0000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
     BOOST_CHECK(main_params->DNSSeeds().empty());
     BOOST_CHECK(main_params->FixedSeeds().empty());
     BOOST_CHECK_EQUAL(main_params->GetConsensus().nSubsidyHalvingInterval, 210000);
@@ -83,6 +90,13 @@ BOOST_AUTO_TEST_CASE(ghop_chain_parameters_test)
     BOOST_CHECK_EQUAL(testnet_params->GenesisBlock().hashMerkleRoot.ToString(), "d5a3367b02eb185cd9b55711b8ccd55bdbeda7c2ecc91b525a7d9562b8af3426");
     BOOST_CHECK_EQUAL(testnet_params->GetDefaultPort(), 19445);
     BOOST_CHECK_EQUAL(testnet_params->Bech32HRP(), "tghp");
+    BOOST_CHECK_EQUAL(testnet_params->Base58Prefix(CChainParams::PUBKEY_ADDRESS).at(0), 39);
+    BOOST_CHECK_EQUAL(testnet_params->Base58Prefix(CChainParams::SCRIPT_ADDRESS).at(0), 51);
+    BOOST_CHECK_EQUAL(testnet_params->MessageStart().at(0), 0x47);
+    BOOST_CHECK_EQUAL(testnet_params->MessageStart().at(1), 0x48);
+    BOOST_CHECK_EQUAL(testnet_params->MessageStart().at(2), 0x50);
+    BOOST_CHECK_EQUAL(testnet_params->MessageStart().at(3), 0x54);
+    BOOST_CHECK_EQUAL(testnet_params->GetConsensus().powLimit.ToString(), "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
     BOOST_CHECK(testnet_params->DNSSeeds().empty());
     BOOST_CHECK(testnet_params->FixedSeeds().empty());
     BOOST_CHECK_EQUAL(testnet_params->GetConsensus().nSubsidyHalvingInterval, 210000);
