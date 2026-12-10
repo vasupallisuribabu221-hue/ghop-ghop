@@ -1,0 +1,3 @@
+This repository currently contains original project documentation and a small subsidy calculator.
+
+A future Bitcoin Core-derived implementation must preserve and comply with the applicable upstream licenses and notices. Do not remove upstream copyright or license notices. Have the exact upstream version and its license files reviewed before redistributing a fork.
