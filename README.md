@@ -32,7 +32,7 @@ With a 50 GHP subsidy halving every 210,000 blocks and integer base-unit roundin
 - GHOP main-network message magic, ports, data directory, address prefixes, and genesis block configured in the source.
 - Main-network DNS seeds and fixed seeds are intentionally empty until GHOP-operated infrastructure exists.
 - Bitcoin-specific assume-valid, assume-UTXO, chain-work, and transaction-rate assumptions are cleared for GHOP.
-- A build workflow compiles `bitcoind`, `bitcoin-cli`, and `test_bitcoin`, runs validation tests including GHOP-specific parameter and money-range checks, and verifies mainnet and development-testnet startup. CI must pass on the latest commit before this branch is considered build-verified.
+- A build workflow compiles `bitcoind`, `bitcoin-cli`, and `test_bitcoin`; runs validation tests including GHOP-specific parameter and money-range checks; verifies mainnet/testnet genesis initialization and wallet address prefixes; and starts two isolated testnet nodes to check peer connectivity. CI must pass on the latest commit before this branch is considered build-verified.
 
 The import is a **source snapshot**, not a Git-history-preserving fork. Bitcoin Core's upstream history is not included in this branch.
 
