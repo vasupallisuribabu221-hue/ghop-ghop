@@ -1,0 +1,31 @@
+name: Import Bitcoin Core upstream source
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-upstream:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out GHOP GHOP repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Fetch Bitcoin Core source
+        run: |
+          git init /tmp/bitcoin-upstream
+          git -C /tmp/bitcoin-upstream remote add upstream https://github.com/bitcoin/bitcoin.git
+          git -C /tmp/bitcoin-upstream fetch --depth=1 upstream master
+          UPSTREAM_SHA="$(git -C /tmp/bitcoin-upstream rev-parse FETCH_HEAD)"
+          echo "UPSTREAM_SHA=$UPSTREAM_SHA" >> "$GITHUB_ENV"
+
+      - name: Publish upstream source branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git -C /tmp/bitcoin-upstream push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" FETCH_HEAD:refs/heads/bitcoin-upstream
+          echo "Imported Bitcoin Core commit: ${UPSTREAM_SHA}"
