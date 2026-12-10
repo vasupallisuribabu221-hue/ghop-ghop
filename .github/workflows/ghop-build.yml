@@ -1,0 +1,35 @@
+name: GHOP build
+
+on:
+  push:
+    branches: [bitcoin-upstream]
+  pull_request:
+    branches: [bitcoin-upstream]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake pkg-config python3 libevent-dev libboost-dev libsqlite3-dev
+      - name: Configure
+        run: cmake -S . -B build -DBUILD_GUI=OFF -DBUILD_TESTS=OFF -DBUILD_BENCH=OFF -DWITH_ZMQ=OFF
+      - name: Build node and CLI
+        run: cmake --build build --target bitcoind bitcoin-cli -j2
+      - name: Verify GHOP mainnet parameters initialize
+        shell: bash
+        run: |
+          set +e
+          timeout 12s build/bin/bitcoind -chain=main -datadir="$RUNNER_TEMP/ghop-datadir" -daemon=0 -printtoconsole -listen=0 -dnsseed=0 -discover=0 -server=0
+          status=$?
+          if [ "$status" -ne 124 ] && [ "$status" -ne 0 ]; then
+            echo "GHOP node failed during startup (exit $status)"
+            exit "$status"
+          fi
