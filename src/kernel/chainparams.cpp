@@ -157,9 +157,9 @@ public:
         m_assumed_blockchain_size = 1;
         m_assumed_chain_state_size = 1;
 
-        genesis = CreateGenesisBlock("GHOP GHOP: Independent SHA-256 blockchain", 1700000000, 54117, 0x1f00ffff, 1, 50 * COIN);
+        genesis = CreateGenesisBlock("GHOP GHOP: Independent SHA-256 blockchain", 1700000000, 48838, 0x1f00ffff, 1, 50 * COIN);
         consensus.hashGenesisBlock = genesis.GetHash();
-        assert(consensus.hashGenesisBlock == uint256{"311666bd6f52f216aa6c9930e8f2dfecd9f4cc380004eb329a9ed2cc5f4ed525"});
+        assert(consensus.hashGenesisBlock == uint256{"0000c83644f951aa511c2d0c2545584d6a24e9c0b8db177b2166b7c9f1d0369d"});
         assert(genesis.hashMerkleRoot == uint256{"84700734933735b026ceb267278728794f654ae99e253d8ca142bd65ade11576"});
 
         // Note that of those which support the service bits prefix, most only support a subset of
