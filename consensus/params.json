@@ -16,5 +16,46 @@
   "genesis_bits": "0x1f00ffff",
   "genesis_merkle_root": "84700734933735b026ceb267278728794f654ae99e253d8ca142bd65ade11576",
   "genesis_block_hash": "0000c83644f951aa511c2d0c2545584d6a24e9c0b8db177b2166b7c9f1d0369d",
-  "mainnet_pow_limit": "0000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  "mainnet_pow_limit": "0000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+  "testnet": {
+    "chain_selector": "-testnet4",
+    "data_directory": "ghop-testnet",
+    "p2p_port": 19445,
+    "rpc_port": 19446,
+    "message_start_hex": "47485054",
+    "bech32_hrp": "tghp",
+    "base58_prefixes": {
+      "pubkey_address": 39,
+      "script_address": 51,
+      "secret_key": 167
+    },
+    "genesis_time": 1700000001,
+    "genesis_nonce": 0,
+    "genesis_bits": "0x207fffff",
+    "genesis_merkle_root": "d5a3367b02eb185cd9b55711b8ccd55bdbeda7c2ecc91b525a7d9562b8af3426",
+    "genesis_block_hash": "53260130a69890f6f54d4eae4e72abc42746861b7dba3ef90a1c1d5eb26afa44",
+    "pow_limit": "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "note": "Development-only low-difficulty network; no public seed nodes are configured."
+  },
+  "mainnet": {
+    "chain_selector": "-chain=main",
+    "data_directory": "ghop",
+    "p2p_port": 19444,
+    "rpc_port": 19443,
+    "message_start_hex": "47485021",
+    "bech32_hrp": "ghp",
+    "base58_prefixes": {
+      "pubkey_address": 38,
+      "script_address": 50,
+      "secret_key": 166
+    },
+    "extended_public_key_version_hex": "04474850",
+    "extended_private_key_version_hex": "04474851",
+    "genesis_time": 1700000000,
+    "genesis_nonce": 48838,
+    "genesis_bits": "0x1f00ffff",
+    "genesis_merkle_root": "84700734933735b026ceb267278728794f654ae99e253d8ca142bd65ade11576",
+    "genesis_block_hash": "0000c83644f951aa511c2d0c2545584d6a24e9c0b8db177b2166b7c9f1d0369d",
+    "pow_limit": "0000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  }
 }
