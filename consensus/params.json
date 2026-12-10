@@ -10,5 +10,11 @@
   "base_units_per_coin": 100000000,
   "proof_of_work": "SHA-256d",
   "ledger_model": "UTXO",
-  "fee_model": "Bitcoin-style transaction fees; fees are transfers, not issuance"
+  "fee_model": "Bitcoin-style transaction fees; fees are transfers, not issuance",
+  "genesis_time": 1700000000,
+  "genesis_nonce": 48838,
+  "genesis_bits": "0x1f00ffff",
+  "genesis_merkle_root": "84700734933735b026ceb267278728794f654ae99e253d8ca142bd65ade11576",
+  "genesis_block_hash": "0000c83644f951aa511c2d0c2545584d6a24e9c0b8db177b2166b7c9f1d0369d",
+  "mainnet_pow_limit": "0000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
 }
