@@ -20,6 +20,9 @@ GHOP GHOP is an experimental independent proof-of-work blockchain derived from B
 | Mainnet P2P port | 19444 |
 | Mainnet RPC port | 19443 |
 | Bech32 address prefix | `ghp` |
+| Development testnet P2P port | 19445 |
+| Development testnet RPC port | 19446 |
+| Development testnet Bech32 prefix | `tghp` |
 
 With a 50 GHP subsidy halving every 210,000 blocks and integer base-unit rounding, the scheduled subsidy issuance is **20,999,999.9769 GHP**, slightly below the 21 million ceiling. Transaction fees are transfers between users and are not new issuance.
 
@@ -29,7 +32,7 @@ With a 50 GHP subsidy halving every 210,000 blocks and integer base-unit roundin
 - GHOP main-network message magic, ports, data directory, address prefixes, and genesis block configured in the source.
 - Main-network DNS seeds and fixed seeds are intentionally empty until GHOP-operated infrastructure exists.
 - Bitcoin-specific assume-valid, assume-UTXO, chain-work, and transaction-rate assumptions are cleared for GHOP.
-- A build workflow is being used to compile the node and verify main-network parameter initialization.
+- A build workflow compiles `bitcoind`, `bitcoin-cli`, and `test_bitcoin`, runs validation tests including GHOP-specific parameter and money-range checks, and verifies mainnet and development-testnet startup. CI must pass on the latest commit before this branch is considered build-verified.
 
 The import is a **source snapshot**, not a Git-history-preserving fork. Bitcoin Core's upstream history is not included in this branch.
 
@@ -58,6 +61,18 @@ The GHOP main network currently uses the `main` chain selector in this developme
 ```
 
 Do not expose RPC to the public internet. Use a local development machine and test-only data.
+
+## GHOP development testnet
+
+The development test network is selected with Bitcoin Core's `-testnet4` selector, but it has GHOP-specific consensus identity and genesis parameters. It uses P2P port `19445`, RPC port `19446`, the `ghop-testnet` data directory, message magic `GHPT`, and Bech32 prefix `tghp`. It has no DNS or fixed seed nodes yet, so two nodes must be connected manually until GHOP seed infrastructure is operated. Its low proof-of-work target is for local development only; it is not a secure public mining network.
+
+Start it only with disposable test data:
+
+```sh
+./build/bin/bitcoind -testnet4
+```
+
+Never reuse mainnet data directories for testnet, or vice versa.
 
 ## Important remaining work
 
