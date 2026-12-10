@@ -338,44 +338,37 @@ public:
         consensus.nMinimumChainWork = uint256{"000000000000000000000000000000000000000000000e346a558455ade8eca9"};
         consensus.defaultAssumeValid = uint256{"0000000021df65b91665a342e26ceb05e54826ad7d8fcd40316230058fa3b865"}; // 151604
 
-        pchMessageStart[0] = 0x1c;
-        pchMessageStart[1] = 0x16;
-        pchMessageStart[2] = 0x3f;
-        pchMessageStart[3] = 0x28;
-        nDefaultPort = 48333;
+        pchMessageStart[0] = 0x47;
+        pchMessageStart[1] = 0x48;
+        pchMessageStart[2] = 0x50;
+        pchMessageStart[3] = 0x54;
+        nDefaultPort = 19445;
         nPruneAfterHeight = 1000;
         m_assumed_blockchain_size = 31;
         m_assumed_chain_state_size = 2;
 
         const char* testnet4_genesis_msg = "03/May/2024 000000000000000000001ebd58c244970b3aa9d783bb001011fbe8ea8e98e00e";
         const CScript testnet4_genesis_script = CScript() << "000000000000000000000000000000000000000000000000000000000000000000"_hex << OP_CHECKSIG;
-        genesis = CreateGenesisBlock(testnet4_genesis_msg,
-                testnet4_genesis_script,
-                1714777860,
-                393743547,
-                0x1d00ffff,
-                1,
-                50 * COIN);
+        genesis = CreateGenesisBlock("GHOP GHOP: Independent SHA-256 blockchain", 1700000000, 48838, 0x1f00ffff, 1, 50 * COIN);
         consensus.hashGenesisBlock = genesis.GetHash();
-        assert(consensus.hashGenesisBlock == uint256{"00000000da84f2bafbbc53dee25a72ae507ff4914b867c565be350b0da8bf043"});
-        assert(genesis.hashMerkleRoot == uint256{"7aa0a7ae1e223414cb807e40cd57e667b718e42aaf9306db9102fe28912b7b4e"});
+        assert(consensus.hashGenesisBlock == uint256{"0000c83644f951aa511c2d0c2545584d6a24e9c0b8db177b2166b7c9f1d0369d"});
+        assert(genesis.hashMerkleRoot == uint256{"84700734933735b026ceb267278728794f654ae99e253d8ca142bd65ade11576"});
 
         vFixedSeeds.clear();
         vSeeds.clear();
         // nodes with support for servicebits filtering should be at the top
-        vSeeds.emplace_back("seed.testnet4.bitcoin.sprovoost.nl."); // Sjors Provoost
-        vSeeds.emplace_back("seed.testnet4.wiz.biz."); // Jason Maurice
+        // GHOP testnet has no public seed nodes configured yet.
 
-        base58Prefixes[PUBKEY_ADDRESS] = std::vector<unsigned char>(1,111);
-        base58Prefixes[SCRIPT_ADDRESS] = std::vector<unsigned char>(1,196);
-        base58Prefixes[SECRET_KEY] =     std::vector<unsigned char>(1,239);
-        base58Prefixes[EXT_PUBLIC_KEY] = {0x04, 0x35, 0x87, 0xCF};
-        base58Prefixes[EXT_SECRET_KEY] = {0x04, 0x35, 0x83, 0x94};
+        base58Prefixes[PUBKEY_ADDRESS] = std::vector<unsigned char>(1,39);
+        base58Prefixes[SCRIPT_ADDRESS] = std::vector<unsigned char>(1,51);
+        base58Prefixes[SECRET_KEY] =     std::vector<unsigned char>(1,167);
+        base58Prefixes[EXT_PUBLIC_KEY] = {0x04, 0x47, 0x54, 0x50};
+        base58Prefixes[EXT_SECRET_KEY] = {0x04, 0x47, 0x54, 0x51};
 
-        bech32_hrp = "tb";
-        silent_payments_hrp = "tsp";
+        bech32_hrp = "tghp";
+        silent_payments_hrp = "tgsp";
 
-        vFixedSeeds = std::vector<uint8_t>(std::begin(chainparams_seed_testnet4), std::end(chainparams_seed_testnet4));
+        // GHOP testnet starts without fixed seeds.
 
         fDefaultConsistencyChecks = false;
         m_is_mockable_chain = false;
