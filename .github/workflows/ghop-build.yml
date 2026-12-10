@@ -2,7 +2,7 @@ name: GHOP build
 
 on:
   push:
-    branches: [bitcoin-upstream]
+    branches: [bitcoin-upstream, android-wallet-mining-roadmap]
   pull_request:
     branches: [bitcoin-upstream]
 
@@ -127,3 +127,5 @@ jobs:
           fi
           build/bin/bitcoin-cli -testnet4 -datadir="$node2" -rpcport=19456 stop
           build/bin/bitcoin-cli -testnet4 -datadir="$datadir" stop
+
+# CI trigger: execute the GHOP native build and runtime checks on this branch.
