@@ -159,8 +159,8 @@ public:
 
         genesis = CreateGenesisBlock("GHOP GHOP: Independent SHA-256 blockchain", 1700000000, 54117, 0x1f00ffff, 1, 50 * COIN);
         consensus.hashGenesisBlock = genesis.GetHash();
-        LogInfo("GHOP computed genesis block hash: %s", consensus.hashGenesisBlock.ToString());
-        LogInfo("GHOP computed genesis merkle root: %s", genesis.hashMerkleRoot.ToString());
+        assert(consensus.hashGenesisBlock == uint256{"311666bd6f52f216aa6c9930e8f2dfecd9f4cc380004eb329a9ed2cc5f4ed525"});
+        assert(genesis.hashMerkleRoot == uint256{"84700734933735b026ceb267278728794f654ae99e253d8ca142bd65ade11576"});
 
         // Note that of those which support the service bits prefix, most only support a subset of
         // possible options.
