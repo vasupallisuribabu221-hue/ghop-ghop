@@ -319,7 +319,7 @@ public:
         consensus.CSVHeight = 1;
         consensus.SegwitHeight = 1;
         consensus.MinBIP9WarningHeight = 0;
-        consensus.powLimit = uint256{"00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffff"};
+        consensus.powLimit = uint256{"7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"};
         consensus.nPowTargetTimespan = 14 * 24 * 60 * 60; // two weeks
         consensus.nPowTargetSpacing = 10 * 60;
         consensus.fPowAllowMinDifficultyBlocks = true;
@@ -347,10 +347,10 @@ public:
         m_assumed_blockchain_size = 0;
         m_assumed_chain_state_size = 0;
 
-        genesis = CreateGenesisBlock("GHOP GHOP: Independent SHA-256 blockchain", 1700000000, 48838, 0x1f00ffff, 1, 50 * COIN);
+        genesis = CreateGenesisBlock("GHOP GHOP TESTNET: public development network", 1700000001, 0, 0x207fffff, 1, 50 * COIN);
         consensus.hashGenesisBlock = genesis.GetHash();
-        assert(consensus.hashGenesisBlock == uint256{"0000c83644f951aa511c2d0c2545584d6a24e9c0b8db177b2166b7c9f1d0369d"});
-        assert(genesis.hashMerkleRoot == uint256{"84700734933735b026ceb267278728794f654ae99e253d8ca142bd65ade11576"});
+        assert(consensus.hashGenesisBlock == uint256{"53260130a69890f6f54d4eae4e72abc42746861b7dba3ef90a1c1d5eb26afa44"});
+        assert(genesis.hashMerkleRoot == uint256{"d5a3367b02eb185cd9b55711b8ccd55bdbeda7c2ecc91b525a7d9562b8af3426"});
 
         vFixedSeeds.clear();
         vSeeds.clear();
