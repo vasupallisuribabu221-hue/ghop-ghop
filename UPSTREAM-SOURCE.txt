@@ -1,0 +1,2 @@
+Bitcoin Core upstream commit: 75d50cb2ccbd501881a88bf527fcb6dc0a050877
+Imported as a source snapshot; upstream Git history is not included.
